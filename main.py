@@ -32,7 +32,13 @@ def main() -> None:
     assert "\n" not in LINE, "LINE must be a single line"
     out = output_dir()
     out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    entry = out / "entry.txt"
+    entry.write_text(LINE + "\n", encoding="utf-8")
+    # Round-trip check: read the file back and confirm it holds exactly
+    # the intended text plus one trailing newline — no more, no less.
+    assert entry.read_bytes() == (LINE + "\n").encode("utf-8"), (
+        "entry.txt does not match the intended review text"
+    )
 
 
 if __name__ == "__main__":
