@@ -12,7 +12,7 @@ A Python program that writes a one-star review of planet Earth, as filed by a di
 python3 main.py
 ```
 
-This writes the review to `entry.txt` under `$MAKEFUN_OUTPUT_DIR` (or `/output`, or `./out` as a fallback). Run it twice and compare: the output is byte-identical every time, since the text is fixed and the program reads nothing from outside the repository.
+This writes the review to `entry.txt` under `$MAKEFUN_OUTPUT_DIR` (or `/output`, or `./out` as a fallback). The program verifies its own output by reading `entry.txt` back and asserting it holds exactly the intended text plus one trailing newline. Run it twice and compare: the output is byte-identical every time, since the text is fixed and the program reads nothing from outside the repository.
 
 ---
 
